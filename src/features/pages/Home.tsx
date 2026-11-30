@@ -4,191 +4,95 @@ import { Button } from "@/components/ui/button";
 function Home() {
   return (
     <>
-      <section>
+      <section className="">
         <header className="mb-20"></header>
 
+        {/* HERO */}
         <div className="flex flex-col justify-center items-center mb-20">
-          <p className="gradient font-semibold text-5xl text-center tracking-tighter mb-4 ">
+          <p className="gradient font-semibold text-5xl text-center tracking-tighter mb-4 lg:text-6xl">
             Websites that <br />
             look beyond <br />
             the ordinary and <br />
             turn visitors <br /> into customers
           </p>
-          <span>Alonso Nuñez · Alicante, Spain.</span>
+          <span className="flex gap-1 items-center">Alonso Nuñez · Alicante, Spain <img src="/icons/location.svg" className="h-4" alt="" /></span>
         </div>
 
-        {/* PROJECTS */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
+          {/* PROJECTS */}
+          <section className="border m-2 mb-30">
+            <img
+              src="/icons/mockup.png"
+              alt=""
+              className="h-130 object-cover"
+            />
+            <article className="p-8 bg-foreground text-background">
+              <header className="flex flex-col mb-6">
+                <div className="flex justify-between items-center">
+                  <h1 className="text-3xl font-bold ">
+                    <a
+                      href="https://svetlane.vercel.app/"
+                      className="flex gap-2 items-center"
+                    >
+                      Svetlane{" "}
+                      <img
+                        src="/icons/arrow-link.svg"
+                        alt=""
+                        className="h-6 invert"
+                      />
+                    </a>{" "}
+                  </h1>
+                  <span className="text-sm border py-1 px-2 m-1 bg-secondary ">
+                    Web App
+                  </span>
+                </div>
 
-        <section className="border m-2 mb-30">
-          <img src="/icons/mockup.png" alt="" className="h-130 object-cover" />
-          <article className="p-8 bg-foreground text-background">
-            <header className="flex flex-col mb-6">
-              <div className="flex justify-between items-center">
-                <h1 className="text-3xl font-bold ">
+                <div className="flex items-center gap-2">
                   <a
+                    className="text-blue-400 underline "
                     href="https://svetlane.vercel.app/"
-                    className="flex gap-2 items-center"
                   >
-                    Svetlane{" "}
-                    <img
-                      src="/icons/arrow-link.svg"
-                      alt=""
-                      className="h-6 invert"
-                    />
-                  </a>{" "}
-                </h1>
-                <span className="text-sm border py-1 px-2 m-1 bg-secondary ">
-                  Web App
-                </span>
-              </div>
+                    svetlane.vercel.app{" "}
+                  </a>
+                </div>
+              </header>
 
-              <div className="flex items-center gap-2">
+              <p className="text-sm mb-2 text-primary font-light">
+                2026 · Language Learning App
+              </p>
+              <p className="mb-8 font-light">
+                App to people who wants really be confident at speaking,
+                with a lists of things learned and conversation with people an AI profiles. <br />
+              </p>
+
+              <section className="flex justify-between">
+                <div className="flex gap-3">
+                  <img src="/icons/react.svg" alt="" className="h-8 w-8" />
+
+                  <img src="/icons/springboot.svg" alt="" className="h-8 w-8" />
+
+                  <img src="/icons/docker.png" alt="" className="h-8 w-8" />
+                  <img src="/icons/mysql.png" alt="" className="h-8 w-8" />
+                  <img
+                    src="/icons/tailwindcss.png"
+                    alt=""
+                    className="h-8 w-8 object-contain"
+                  />
+                </div>
+
                 <a
-                  className="text-blue-400 underline "
-                  href="https://svetlane.vercel.app/"
+                  href="https://github.com/alonsojn13/svetlane"
+                  className="flex gap-2 items-center"
                 >
-                  svetlane.vercel.app{" "}
+                  <span className="text-green-600 text-2xl">•</span>
+                  <img
+                    src="/icons/github.svg"
+                    alt=""
+                    className="h-8 w-8 invert"
+                  />
                 </a>
-              </div>
-            </header>
-
-            <p className="text-sm mb-2 text-primary font-light">
-              2026 · Language Learning App
-            </p>
-            <p className="mb-8 font-light">
-              App to connect people that are learning languages with others,
-              learn and review languages. <br />
-              <br />
-              Built in Feature-based + MVC architecture, CD with Github Actions
-              and Containerized with Docker.
-            </p>
-
-            <section className="flex justify-between">
-              <div className="flex gap-3">
-                <img src="/icons/react.svg" alt="" className="h-8 w-8" />
-
-                <img src="/icons/springboot.svg" alt="" className="h-8 w-8" />
-
-                <img src="/icons/mysql.png" alt="" className="h-8 w-8" />
-                <img src="/icons/docker.png" alt="" className="h-8 w-8" />
-              </div>
-
-              <a
-                href="https://github.com/alonsojn13/svetlane"
-                className="flex gap-2 items-center"
-              >
-                <span className="text-green-600 text-2xl">•</span>
-                <img
-                  src="/icons/github.svg"
-                  alt=""
-                  className="h-8 w-8 invert"
-                />
-              </a>
-            </section>
-          </article>
-        </section>
-
-        <h1></h1>
-
-        {/* SKILLS */}
-        <div className="mb-30">
-          <section className="flex flex-col gap-8 m-4 mb-20">
-            <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10">
-              Technologies
-            </h1>
-            
-            <div className="">
-              <header className="flex items-center gap-2 mb-4">
-                <h1 className="text-md">· Client</h1>
-                <span className="border-t flex-1"></span>
-                /
-              </header>
-
-              <div className="flex items-start gap-5">
-                <Technology img="html.png" text="HTML" info=""></Technology>
-                <Technology img="ts.svg" text="Typescript" info=""></Technology>
-                <Technology
-                  img="react.svg"
-                  text="React"
-                  info="Zod"
-                ></Technology>
-                <Technology
-                  img="tailwindcss.png"
-                  text="TailwindCSS"
-                  info=""
-                ></Technology>
-              </div>
-            </div>
-
-                 
-            <div className="">
-              <header className="flex items-center gap-2 mb-4">
-                <h1 className="text-md">· Server</h1>
-                <span className="border-t flex-1"></span>
-                /
-              </header>
-
-              <div className="flex items-start gap-5">
-               <Technology img="java.svg" text="Java"></Technology>
-                <Technology
-                  img="mysql.png"
-                  text="MySQL"
-                  info="Migrations"
-                ></Technology>
-                <Technology
-                  img="springboot.svg"
-                  text="Spring Boot"
-                  info="Security - JWT"
-                ></Technology>
-              </div>
-            </div>
-
-                 <div className="">
-              <header className="flex items-center gap-2 mb-4">
-                <h1 className="text-md">· QA - DevOps</h1>
-                <span className="border-t flex-1"></span>
-                /
-              </header>
-
-              <div className="flex items-start gap-5">
-              <Technology img="junit.svg" text="JUnit5"></Technology>
-                <Technology
-                  img="docker.png"
-                  text="Docker"
-                  info="Compose"
-                ></Technology>
-              </div>
-            </div>
-
-     
-            <div className="">
-              <header className="flex items-center gap-2 mb-4">
-                <h1 className="text-md">· Client</h1>
-                <span className="border-t flex-1"></span>
-                /
-              </header>
-
-              <div className="flex items-start gap-5">
-        <Technology img="slack.svg" text="Slack"></Technology>
-                <Technology img="git.png" text="Git"></Technology>
-                <Technology
-                  img="wordpress.svg"
-                  text="Wordpress"
-                  info="WooCommerce"
-                ></Technology>
-              </div>
-            </div>
-
-   
-
-            {/* 
-        <section>
-          <h1>AI Integration</h1>
-          <Technology img="python.png" text="HTML"></Technology>
-          <Technology img="codex.svg" text="Typescript"></Technology>
-          <Technology img="tailwindcss.png" text="TailwindCSS"></Technology>
-        </section>
-        */}
+              </section>
+            </article>
           </section>
 
           {/* ABOUT */}
@@ -213,126 +117,226 @@ function Home() {
             <p className="flex flex-col items-end">
               <img src="/icons/codex.png" alt="" className="h-12" />
               <span className="text-xl font-light">
-                Levearging Codex to detect <br /> vulnerabilities and ensure{" "}
+                I leveraging Codex to detect <br /> vulnerabilities and ensure{" "}
                 <br /> Infraestructure Quality
               </span>
             </p>
           </section>
-        </div>
 
-        {/* LANGUAGES */}
-        <section className="tracking-tighter mb-30">
-          <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10">
-            Languages
-          </h1>
+          {/* SKILLS */}
+          <div className="mb-30">
+            <section className="flex flex-col gap-8 m-4 mb-20">
+              <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10">
+                Technologies
+              </h1>
 
-          <article className="bg-foreground text-background p-6 m-2 flex flex-col items-start">
-            <p className="text-3xl font-bold flex gap-2 items-center">
-              English{" "}
-              <img src="/icons/usa_flag.svg" alt="" className="h-8 w-8" />
-            </p>
-            <span className="text-xl mb-4 font-light">B2 Level</span>
+              <div className="">
+                <header className="flex items-center gap-2 mb-4">
+                  <h1 className="text-md">· Client</h1>
+                  <span className="border-t flex-1"></span>/
+                </header>
 
-            <Button variant="outline" size="lg">
-              <a
-                href="/utils/English CV - Alonso Nuñez.pdf"
-                className="flex gap-2"
-              >
-                English CV
-                <img
-                  src="/icons/arrow-link.svg"
-                  alt=""
-                  className="invert h-5"
-                />{" "}
-              </a>
-            </Button>
-          </article>
+                <div className="flex items-start gap-5">
+                  <Technology img="html.png" text="HTML" info=""></Technology>
+                  <Technology
+                    img="ts.svg"
+                    text="Typescript"
+                    info=""
+                  ></Technology>
+                  <Technology
+                    img="react.svg"
+                    text="React"
+                    info="Zod"
+                  ></Technology>
+                  <Technology
+                    img="tailwindcss.png"
+                    text="TailwindCSS"
+                    info="Responsive"
+                  ></Technology>
+                </div>
+              </div>
 
-          <article className="bg-foreground text-background p-6 m-2 flex flex-col items-start">
-            <p className="text-3xl font-bold flex gap-2 items-center">
-              Spanish <img src="/icons/spain.svg" alt="" className="h-8 w-8" />
-            </p>
-            <span className="text-xl mb-4 font-light">Native</span>
+              <div className="">
+                <header className="flex items-center gap-2 mb-4">
+                  <h1 className="text-md">· Server</h1>
+                  <span className="border-t flex-1"></span>/
+                </header>
 
-            <Button variant="outline" size="lg">
-              <a
-                href="/utils/English CV - Alonso Nuñez.pdf"
-                className="flex gap-2"
-              >
-                CV Español
-                <img
-                  src="/icons/arrow-link.svg"
-                  alt=""
-                  className="invert h-5"
-                />{" "}
-              </a>
-            </Button>
-          </article>
+                <div className="flex items-start gap-5">
+                  <Technology img="java.svg" text="Java"></Technology>
+                  <Technology
+                    img="mysql.png"
+                    text="MySQL"
+                    info="Migrations"
+                  ></Technology>
+                  <Technology
+                    img="springboot.svg"
+                    text="Spring Boot"
+                    info="Security - JWT"
+                  ></Technology>
+                </div>
+              </div>
+
+              <div className="">
+                <header className="flex items-center gap-2 mb-4">
+                  <h1 className="text-md">· QA - DevOps</h1>
+                  <span className="border-t flex-1"></span>/
+                </header>
+
+                <div className="flex items-start gap-5">
+                  <Technology img="junit.svg" text="JUnit5"></Technology>
+                  <Technology
+                    img="docker.png"
+                    text="Docker"
+                    info="Compose"
+                  ></Technology>
+                </div>
+              </div>
+
+              <div className="">
+                <header className="flex items-center gap-2 mb-4">
+                  <h1 className="text-md">· Client</h1>
+                  <span className="border-t flex-1"></span>/
+                </header>
+
+                <div className="flex items-start gap-5">
+                  <Technology img="slack.svg" text="Slack"></Technology>
+                  <Technology img="git.png" text="Git"></Technology>
+                  <Technology
+                    img="wordpress.svg"
+                    text="Wordpress"
+                    info="WooCommerce"
+                  ></Technology>
+                </div>
+              </div>
+
+              {/* 
+        <section>
+          <h1>AI Integration</h1>
+          <Technology img="python.png" text="HTML"></Technology>
+          <Technology img="codex.svg" text="Typescript"></Technology>
+          <Technology img="tailwindcss.png" text="TailwindCSS"></Technology>
         </section>
+        */}
+            </section>
+          </div>
 
-        {/* CERTIFICATIONS */}
+          {/* LANGUAGES */}
+          <section className="tracking-tighter mb-30">
+            <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10">
+              Languages
+            </h1>
+
+            <article className="bg-foreground text-background p-6 m-2 flex flex-col items-end">
+              <p className="text-3xl font-bold flex gap-2 items-center">
+                English{" "}
+                <img src="/icons/usa_flag.svg" alt="" className="h-8 w-8" />
+              </p>
+              <span className="text-xl mb-4 font-light">B2 Level</span>
+
+              <Button variant="outline" size="lg">
+                <a
+                  href="/utils/English CV - Alonso Nuñez.pdf"
+                  className="flex gap-2"
+                >
+                  English CV
+                  <img
+                    src="/icons/arrow-link.svg"
+                    alt=""
+                    className="invert h-5"
+                  />{" "}
+                </a>
+              </Button>
+            </article>
+
+            <article className="bg-foreground text-background p-6 m-2 flex flex-col items-end">
+              <p className="text-3xl font-bold flex gap-2 items-center">
+                Spanish{" "}
+                <img src="/icons/spain.svg" alt="" className="h-8 w-8" />
+              </p>
+              <span className="text-xl mb-4 font-light">Native</span>
+
+              <Button variant="outline" size="lg">
+                <a
+                  href="/utils/English CV - Alonso Nuñez.pdf"
+                  className="flex gap-2"
+                >
+                  CV Español
+                  <img
+                    src="/icons/arrow-link.svg"
+                    alt=""
+                    className="invert h-5"
+                  />{" "}
+                </a>
+              </Button>
+            </article>
+          </section>
+
+          {/* CERTIFICATIONS */}
           <section className="tracking-tighter mb-30 m-4">
-          <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10">
-            Certifications
-          </h1>
+            <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10">
+              Certifications
+            </h1>
 
-          <section className="flex flex-col gap-15">
-            <article className="border-l-2 px-4 pb-8">
-              <header className="mb-2">
-                <h1 className="bg-secondary text-background p-3 text-2xl font-bold flex gap-2 items-center mb-1">
-                  Web Development Applications <img src="/icons/spain.svg" alt="" className="h-6" />
-                </h1>
+            <section className="flex flex-col gap-15">
+              <article className="border-l-1 px-4 pb-8">
+                <header className="mb-2">
+                  <h1 className="bg-foreground text-background p-3 text-2xl font-bold flex gap-2 items-center mb-1">
+                    Web Development Applications{" "}
+                    <img src="/icons/spain.svg" alt="" className="h-6" />
+                  </h1>
 
-                <div className="flex items-center gap-2 ">
-                  <h2 className="bg-secondary text-background p-2 text-md inline">
-                    Higher Vocational Training
-                  </h2>
-                  <p className=" text-sm border p-2">EFQ Level 5</p>
-                </div>
-              </header>
-              <h3 className="mb-3 border-b-2 py-1">CIPFP Batoi, Alicante • 2025 - 2027</h3>
+                  <div className="flex items-center gap-2 ">
+                    <h2 className="bg-foreground text-background p-2 text-md inline">
+                      Higher Vocational Training
+                    </h2>
+                    <p className=" text-sm border p-2">EFQ Level 5</p>
+                  </div>
+                </header>
+                <h3 className="mb-3 border-b-1 py-1 flex items-center gap-2">
+                  <img src="/icons/location.svg" className="h-4" alt="" /> CIPFP Batoi, Alicante • 2025 - 2027
+                </h3>
 
-              <p>
-                Technologies learned: HTML; CSS; Javascript; MySQL; Docker; Git; Java; Spring Boot. 
-              </p>
-            </article>
-
-
-     
+                <p>
+                  Technologies learned: HTML; CSS; Javascript; MySQL; Docker;
+                  Git; Java; Spring Boot.
+                </p>
+              </article>
+            </section>
           </section>
-        </section>
-        {/* EXPERIENCE */}
-        <section className="tracking-tighter mb-30 m-4">
-          <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10">
-            Experience
-          </h1>
 
-          <section className="flex flex-col gap-15">
-            <article className="border-l-3 px-4">
-              <header className="mb-2">
-                <h1 className="bg-secondary text-background p-3 text-3xl font-bold flex gap-2 items-center mb-1">
-                  Kebes <img src="/icons/spain.svg" alt="" className="h-6" />
-                </h1>
+          {/* EXPERIENCE */}
+          <section className="tracking-tighter mb-30 m-4">
+            <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10">
+              Experience
+            </h1>
 
-                <div className="flex items-center gap-2 ">
-                  <h2 className="bg-secondary text-background p-2 text-md inline">
-                    Frontend Developer
-                  </h2>
-                  <p className=" text-sm border p-2">2026 - 1 Month</p>
-                </div>
-              </header>
-              <h3 className="mb-3 border-b-2 pb-2">Internships - Alicante</h3>
+            <section className="flex flex-col gap-15 text-end">
+              <article className="border-r-1 px-4">
+                <header className="mb-2">
+                  <h1 className="bg-foreground text-background p-3 text-3xl font-bold flex justify-end gap-2 items-center mb-1">
+                    Kebes <img src="/icons/spain.svg" alt="" className="h-6" />
+                  </h1>
 
-              <p>
-                Designing and deploying Wordpress web pages on cPanel and using
-                Astra Pro plugin.
-              </p>
-            </article>
+                  <div className="flex justify-end items-center gap-2 ">
+                    <h2 className="bg-foreground text-background p-2 text-md inline">
+                      Frontend Developer
+                    </h2>
+                    <p className=" text-sm border p-2">Internships</p>
+                  </div>
+                </header>
+                <h3 className="mb-3 border-b-1 pb-2 flex items-center justify-end gap-2">
+                  2026 (1 Month) • Alicante <img src="/icons/location.svg" className="h-4" alt="" />
+                </h3>
 
-
-     
+                <p>
+                  Designing and deploying Wordpress web pages on cPanel and
+                  using Astra Pro plugin.
+                </p>
+              </article>
+            </section>
           </section>
-        </section>
+        </div>
 
         {/* CONTACT */}
         <section className="flex justify-center gap-12">
@@ -364,10 +368,11 @@ function Home() {
         </section>
 
         {/* FOOTER */}
-        <footer className="flex justify-center my-30">
+        <footer className="flex flex-col justify-center items-center mt-30 mb-10">
           <h1 className="gradient text-4xl font-semibold tracking-tighter ">
             Let's build that idea.
           </h1>
+          <span>alonsojn@proton.me</span>
         </footer>
       </section>
     </>
