@@ -115,10 +115,14 @@ function Home() {
             </p>
 
             <p className="flex flex-col items-end">
+              <div className="flex gap-4 items-center">
+
+                            <img src="/icons/claude_logo.png" alt="" className="h-7" />
               <img src="/icons/codex.png" alt="" className="h-12" />
+              </div>
               <span className="text-xl font-light">
-                I leveraging Codex to detect <br /> vulnerabilities and ensure{" "}
-                <br /> Infraestructure Quality
+                I use Codex and Claude Code <br /> to detect vulnerabilities, QA and ensure{" "}
+                <br /> infraestructure quality.
               </span>
             </p>
           </section>
