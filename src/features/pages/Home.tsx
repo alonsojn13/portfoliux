@@ -1,31 +1,63 @@
 import Technology from "@/components/own/Technology.tsx";
 import { Button } from "@/components/ui/button";
-
+import { useEffect } from 'react';
 function Home() {
+
+  useEffect(() => {
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.2
+    });
+
+    const elements = document.querySelectorAll('.reveal-blur');
+
+    elements.forEach((element) => {
+      observer.observe(element);
+    });
+
+    // Cleanup
+    return () => {
+      observer.disconnect();
+    };
+
+  }, []);
+
   return (
     <>
       <section className="">
         <header className="mb-20"></header>
 
         {/* HERO */}
-        <div className="flex flex-col justify-center items-center mb-20">
+        <div className="flex flex-col justify-center items-center mb-20 reveal-blur">
           <p className="gradient font-semibold text-5xl text-center tracking-tighter mb-4 lg:text-6xl">
             Websites that <br />
             look beyond <br />
             the ordinary and <br />
             turn visitors <br /> into customers
           </p>
-          <span className="flex gap-1 items-center">Alonso Nuñez · Alicante, Spain <img src="/icons/location.svg" className="h-4" alt="" /></span>
+          <span className="flex gap-1 items-center">
+            Alonso Nuñez · Alicante, Spain{" "}
+            <img src="/icons/location.svg" className="h-4" alt="" />
+          </span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
           {/* PROJECTS */}
           <section className="border m-2 mb-30">
-            <img
-              src="/icons/mockup.png"
-              alt=""
-              className="h-130 object-cover"
-            />
+            <div className="overflow-hidden">
+              <img
+                src="/icons/mockup.png"
+                alt=""
+                className="h-130 object-cover transition-transform duration-500 ease-out hover:scale-120"
+              />
+            </div>
             <article className="p-8 bg-foreground text-background">
               <header className="flex flex-col mb-6">
                 <div className="flex justify-between items-center">
@@ -38,7 +70,7 @@ function Home() {
                       <img
                         src="/icons/arrow-link.svg"
                         alt=""
-                        className="h-6 invert"
+                        className="h-6 invert "
                       />
                     </a>{" "}
                   </h1>
@@ -61,8 +93,9 @@ function Home() {
                 2026 · Language Learning App
               </p>
               <p className="mb-8 font-light">
-                App to people who wants really be confident at speaking,
-                with a lists of things learned and conversation with people an AI profiles. <br />
+                App to people who wants really be confident at speaking, with a
+                lists of things learned and conversation with people an AI
+                profiles. <br />
               </p>
 
               <section className="flex justify-between">
@@ -96,8 +129,8 @@ function Home() {
           </section>
 
           {/* ABOUT */}
-          <section className="flex flex-col gap-10 m-4 text-end tracking-tight font-bold text-2xl">
-            <p>
+          <section className="flex flex-col gap-10 m-4 text-end tracking-tight font-bold text-2xl reveal-blur">
+            <p className="">
               With over 1 year of experience developing Full-Stack applications,
               applying UX{" "}
               <span className="text-primary">
@@ -106,7 +139,7 @@ function Home() {
               </span>
             </p>
 
-            <p>
+            <p className="">
               Trying to captivize the user with modern and cutting-edge designs.
               <span className="text-primary">
                 Feature-based architecture. Unit tests. Automatize Continuous
@@ -116,28 +149,29 @@ function Home() {
 
             <p className="flex flex-col items-end">
               <div className="flex gap-4 items-center">
-
-                            <img src="/icons/claude_logo.png" alt="" className="h-7" />
-              <img src="/icons/codex.png" alt="" className="h-12" />
+                <img src="/icons/claude_logo.png" alt="" className="h-7" />
+                <img src="/icons/codex.png" alt="" className="h-12" />
               </div>
               <span className="text-xl font-light">
-                I use Codex and Claude Code <br /> to detect vulnerabilities, QA and ensure{" "}
-                <br /> infraestructure quality.
+                I use Codex and Claude Code <br /> to detect vulnerabilities, QA
+                and ensure <br /> infraestructure quality.
               </span>
             </p>
           </section>
 
           {/* SKILLS */}
-          <div className="mb-30">
+          <div className="mb-30 reveal-blur">
             <section className="flex flex-col gap-8 m-4 mb-20">
               <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10">
-                Technologies
+                Web Development
               </h1>
 
               <div className="">
                 <header className="flex items-center gap-2 mb-4">
-                  <h1 className="text-md">· Client</h1>
-                  <span className="border-t flex-1"></span>/
+                  <h1 className="text-md bg-foreground text-background p-2">
+                    Client
+                  </h1>
+                  <span className="border-t flex-1"></span>
                 </header>
 
                 <div className="flex items-start gap-5">
@@ -157,13 +191,20 @@ function Home() {
                     text="TailwindCSS"
                     info="Responsive"
                   ></Technology>
+                  <Technology
+                    img="js.png"
+                    text="Javascript"
+                    info="Client"
+                  ></Technology>
                 </div>
               </div>
 
               <div className="">
                 <header className="flex items-center gap-2 mb-4">
-                  <h1 className="text-md">· Server</h1>
-                  <span className="border-t flex-1"></span>/
+                  <h1 className="text-md bg-foreground text-background p-2">
+                    Server & QA
+                  </h1>
+                  <span className="border-t flex-1"></span>
                 </header>
 
                 <div className="flex items-start gap-5">
@@ -178,29 +219,16 @@ function Home() {
                     text="Spring Boot"
                     info="Security - JWT"
                   ></Technology>
-                </div>
-              </div>
-
-              <div className="">
-                <header className="flex items-center gap-2 mb-4">
-                  <h1 className="text-md">· QA - DevOps</h1>
-                  <span className="border-t flex-1"></span>/
-                </header>
-
-                <div className="flex items-start gap-5">
                   <Technology img="junit.svg" text="JUnit5"></Technology>
-                  <Technology
-                    img="docker.png"
-                    text="Docker"
-                    info="Compose"
-                  ></Technology>
                 </div>
               </div>
 
               <div className="">
                 <header className="flex items-center gap-2 mb-4">
-                  <h1 className="text-md">· Client</h1>
-                  <span className="border-t flex-1"></span>/
+                  <h1 className="text-md bg-foreground text-background p-2">
+                    Tools
+                  </h1>
+                  <span className="border-t flex-1"></span>
                 </header>
 
                 <div className="flex items-start gap-5">
@@ -213,20 +241,11 @@ function Home() {
                   ></Technology>
                 </div>
               </div>
-
-              {/* 
-        <section>
-          <h1>AI Integration</h1>
-          <Technology img="python.png" text="HTML"></Technology>
-          <Technology img="codex.svg" text="Typescript"></Technology>
-          <Technology img="tailwindcss.png" text="TailwindCSS"></Technology>
-        </section>
-        */}
             </section>
           </div>
 
           {/* LANGUAGES */}
-          <section className="tracking-tighter mb-30">
+          <section className="tracking-tighter mb-30 reveal-blur">
             <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10">
               Languages
             </h1>
@@ -277,7 +296,7 @@ function Home() {
           </section>
 
           {/* CERTIFICATIONS */}
-          <section className="tracking-tighter mb-30 m-4">
+          <section className="tracking-tighter mb-30 m-4 reveal-blur">
             <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10">
               Certifications
             </h1>
@@ -298,19 +317,109 @@ function Home() {
                   </div>
                 </header>
                 <h3 className="mb-3 border-b-1 py-1 flex items-center gap-2">
-                  <img src="/icons/location.svg" className="h-4" alt="" /> CIPFP Batoi, Alicante • 2025 - 2027
+                  <img src="/icons/location.svg" className="h-4" alt="" /> CIPFP
+                  Batoi, Alicante • 2025 - 2027
                 </h3>
 
-                <p>
-                  Technologies learned: HTML; CSS; Javascript; MySQL; Docker;
-                  Git; Java; Spring Boot.
+                <p className="bg-black/20 p-2">
+                  Technologies learned: HTML - CSS - Javascript - MySQL - Docker
+                  - Git - Java - Spring Boot. Programming Logic, Responsive
+                  Design and Apps Deployment.
                 </p>
               </article>
             </section>
           </section>
 
+          {/* AI & DevOps */}
+          <div className="mb-30 reveal-blur">
+            <section className="flex flex-col gap-8 m-4 mb-20">
+              <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10">
+                AI & DevOps
+              </h1>
+
+              <div className="">
+                <header className="flex items-center gap-4 mb-4">
+                  <span className="border-t flex-1"></span>
+                  <h1 className="text-md bg-foreground text-background p-2">
+                    Machine Learning
+                  </h1>
+                </header>
+
+                <div className="flex justify-end items-start gap-5">
+                  <Technology
+                    img="python.webp"
+                    text="Python"
+                    info="SQLAlchemy"
+                  ></Technology>
+                  <Technology
+                    img="fastapi.webp"
+                    text="FastApi"
+                    info="Zod"
+                  ></Technology>
+                </div>
+              </div>
+
+              <div className="">
+                <header className="flex items-center gap-4 mb-4">
+                  <span className="border-t flex-1"></span>
+                  <h1 className="text-md bg-foreground text-background p-2">
+                    DevOps
+                  </h1>
+                </header>
+
+                <div className="flex justify-end items-start gap-5">
+                  <Technology
+                    img="aws.webp"
+                    text="AWS"
+                    info="EC2 - S3 - "
+                  ></Technology>
+                  <Technology
+                    img="docker.png"
+                    text="Docker"
+                    info="Compose"
+                  ></Technology>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          {/* CONTACT */}
+          <section className="flex flex-col justify-center gap-2 tracking-tighter mb-30 m-4 reveal-blur">
+            <article className="bg-black w-fit p-1">
+              <a
+                href="https://github.com/alonsojn13"
+                className="flex items-center gap-4 py-4 px-6 pr-40 w-fit bg-secondary text-background"
+              >
+                <img src="/icons/github.svg" alt="" className="h-10 w-10" />
+                <span>Github</span>
+              </a>
+            </article>
+
+            <article className="bg-black w-fit p-1">
+              <a
+                href="https://www.linkedin.com/in/alonso-nunez13/"
+                className="flex items-center gap-4 py-4 px-6 pr-40 w-fit bg-secondary text-background"
+              >
+                <img src="/icons/linkedin.svg" alt="" className="h-10 w-10" />
+                <span>Linkedin</span>
+              </a>
+            </article>
+
+            <article className="bg-black w-fit p-1">
+              <a
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=alonsojn@proton.me"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 py-4 px-6 pr-40 w-fit bg-secondary text-background"
+              >
+                <img src="/icons/email.svg" alt="" className="h-10 w-10" />
+                <span>Email</span>
+              </a>
+            </article>
+          </section>
+
           {/* EXPERIENCE */}
-          <section className="tracking-tighter mb-30 m-4">
+          <section className="tracking-tighter mb-30 m-4 reveal-blur">
             <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10">
               Experience
             </h1>
@@ -330,10 +439,11 @@ function Home() {
                   </div>
                 </header>
                 <h3 className="mb-3 border-b-1 pb-2 flex items-center justify-end gap-2">
-                  2026 (1 Month) • Alicante <img src="/icons/location.svg" className="h-4" alt="" />
+                  2026 (1 Month) • Alicante{" "}
+                  <img src="/icons/location.svg" className="h-4" alt="" />
                 </h3>
 
-                <p>
+                <p className="bg-black/20 p-2">
                   Designing and deploying Wordpress web pages on cPanel and
                   using Astra Pro plugin.
                 </p>
@@ -342,41 +452,12 @@ function Home() {
           </section>
         </div>
 
-        {/* CONTACT */}
-        <section className="flex justify-center gap-12">
-          <a
-            href="https://github.com/alonsojn13"
-            className="flex flex-col items-center gap-2"
-          >
-            <img src="/icons/github.svg" alt="" className="h-10 w-10" />
-            <span>Github</span>
-          </a>
-
-          <a
-            href="https://www.linkedin.com/in/alonso-nunez13/"
-            className="flex flex-col items-center gap-2"
-          >
-            <img src="/icons/linkedin.svg" alt="" className="h-10 w-10" />
-            <span>LinkedIn</span>
-          </a>
-
-          <a
-            href="https://mail.google.com/mail/?view=cm&fs=1&to=alonsojn@proton.me"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex flex-col items-center gap-2"
-          >
-            <img src="/icons/email.svg" alt="" className="h-10 w-10" />
-            <span>Email</span>
-          </a>
-        </section>
-
         {/* FOOTER */}
-        <footer className="flex flex-col justify-center items-center mt-30 mb-10">
-          <h1 className="gradient text-4xl font-semibold tracking-tighter ">
+        <footer className="flex flex-col justify-center items-center mt-30 mb-10 reveal-blur">
+          <h1 className="gradient text-4xl font-semibold tracking-tighter mb-1">
             Let's build that idea.
           </h1>
-          <span>alonsojn@proton.me</span>
+          <span className="gradient">alonsojn@proton.me</span>
         </footer>
       </section>
     </>
