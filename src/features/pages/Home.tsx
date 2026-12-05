@@ -1,5 +1,4 @@
 import Technology from "@/components/own/Technology.tsx";
-import { Button } from "@/components/ui/button";
 import { useEffect } from "react";
 function Home() {
   useEffect(() => {
@@ -249,6 +248,11 @@ function Home() {
                   ></Technology>
                   <Technology img="git.png" text="Git"></Technology>
                   <Technology img="slack.svg" text="Slack"></Technology>
+                  <Technology
+                    img="shadcn.png"
+                    text="Shadcn"
+                    info="UI/UX "
+                  ></Technology>
                 </div>
               </div>
             </section>
@@ -467,8 +471,8 @@ function Home() {
                 <section className="flex items-center gap-4">
                   <img src="/icons/email.svg" alt="" className="h-10 w-10" />
                   <section className="flex flex-col">
-                  <span className="text-black/60">Send Email</span>
-                  <span>alonsojn@proton.me</span>
+                    <span className="text-black/60">Send Email</span>
+                    <span>alonsojn@proton.me</span>
                   </section>
                 </section>
                 <span>
