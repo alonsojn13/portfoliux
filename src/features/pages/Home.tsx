@@ -1,22 +1,23 @@
 import Technology from "@/components/own/Technology.tsx";
 import { Button } from "@/components/ui/button";
-import { useEffect } from 'react';
+import { useEffect } from "react";
 function Home() {
-
   useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.2,
+      },
+    );
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.2
-    });
-
-    const elements = document.querySelectorAll('.reveal-blur');
+    const elements = document.querySelectorAll(".reveal-blur");
 
     elements.forEach((element) => {
       observer.observe(element);
@@ -26,7 +27,6 @@ function Home() {
     return () => {
       observer.disconnect();
     };
-
   }, []);
 
   return (
@@ -42,7 +42,8 @@ function Home() {
             the ordinary and <br />
             turn visitors <br /> into customers
           </p>
-          <span className="flex gap-1 items-center">
+          <span className="flex gap-2 items-center">
+            <img src="/icons/spain.svg" className="h-4" alt="" />
             Alonso Nuñez · Alicante, Spain{" "}
             <img src="/icons/location.svg" className="h-4" alt="" />
           </span>
@@ -162,20 +163,30 @@ function Home() {
           {/* SKILLS */}
           <div className="mb-30 reveal-blur">
             <section className="flex flex-col gap-8 m-4 mb-20">
-              <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10">
-                Web Development
+              <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10 flex gap-3 items-center justify-center">
+                <img src="/icons/web.svg" alt="" className="h-8" /> Web
+                Development
               </h1>
 
               <div className="">
                 <header className="flex items-center gap-2 mb-4">
                   <h1 className="text-md bg-foreground text-background p-2">
-                    Client
+                    Client & UI
                   </h1>
                   <span className="border-t flex-1"></span>
                 </header>
 
                 <div className="flex items-start gap-5">
-                  <Technology img="html.png" text="HTML" info=""></Technology>
+                  <Technology
+                    img="html.png"
+                    text="HTML"
+                    info="Semantic"
+                  ></Technology>
+                  <Technology
+                    img="js.png"
+                    text="Javascript"
+                    info="Async/Await"
+                  ></Technology>
                   <Technology
                     img="ts.svg"
                     text="Typescript"
@@ -189,12 +200,7 @@ function Home() {
                   <Technology
                     img="tailwindcss.png"
                     text="TailwindCSS"
-                    info="Responsive"
-                  ></Technology>
-                  <Technology
-                    img="js.png"
-                    text="Javascript"
-                    info="Client"
+                    info="Utilities Classes"
                   ></Technology>
                 </div>
               </div>
@@ -208,7 +214,11 @@ function Home() {
                 </header>
 
                 <div className="flex items-start gap-5">
-                  <Technology img="java.svg" text="Java"></Technology>
+                  <Technology
+                    img="java.svg"
+                    text="Java"
+                    info="OPP"
+                  ></Technology>
                   <Technology
                     img="mysql.png"
                     text="MySQL"
@@ -226,78 +236,99 @@ function Home() {
               <div className="">
                 <header className="flex items-center gap-2 mb-4">
                   <h1 className="text-md bg-foreground text-background p-2">
-                    Tools
+                    Collab & Tools
                   </h1>
                   <span className="border-t flex-1"></span>
                 </header>
 
                 <div className="flex items-start gap-5">
-                  <Technology img="slack.svg" text="Slack"></Technology>
-                  <Technology img="git.png" text="Git"></Technology>
                   <Technology
                     img="wordpress.svg"
                     text="Wordpress"
                     info="WooCommerce"
                   ></Technology>
+                  <Technology img="git.png" text="Git"></Technology>
+                  <Technology img="slack.svg" text="Slack"></Technology>
                 </div>
               </div>
             </section>
           </div>
 
           {/* LANGUAGES */}
-          <section className="tracking-tighter mb-30 reveal-blur">
-            <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10">
+          <section className="tracking-tighter mb-30 reveal-blur flex flex-col gap-10">
+            <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10 flex gap-3 items-center justify-center">
+              <img src="/icons/languages.svg" alt="" className="h-8" />{" "}
               Languages
             </h1>
 
-            <article className="bg-foreground text-background p-6 m-2 flex flex-col items-end">
-              <p className="text-3xl font-bold flex gap-2 items-center">
-                English{" "}
-                <img src="/icons/usa_flag.svg" alt="" className="h-8 w-8" />
-              </p>
-              <span className="text-xl mb-4 font-light">B2 Level</span>
+            <article className="border-r-1 px-4 mx-2">
+              <header className="mb-2">
+                <h1 className="bg-foreground text-background p-3 text-3xl font-bold flex justify-end gap-2 items-center mb-1">
+                  English{" "}
+                  <img src="/icons/usa_flag.svg" alt="" className="h-6" />
+                </h1>
 
-              <Button variant="outline" size="lg">
+                <div className="flex justify-end items-center gap-1 ">
+                  <h2 className="bg-foreground text-background p-2 text-md inline">
+                    Level
+                  </h2>
+                  <p className=" text-sm border p-2 ">
+                    <b>B2</b>
+                  </p>
+                </div>
+              </header>
+              <h3 className="mb-3 border-b-1 pb-2 flex items-center justify-end gap-1"></h3>
+
+              <div className="flex justify-end items-end">
                 <a
                   href="/utils/English CV - Alonso Nuñez.pdf"
-                  className="flex gap-2"
+                  className="flex gap-2 bg-black/20 py-2 px-4 border"
                 >
-                  English CV
+                  View English CV
                   <img
                     src="/icons/arrow-link.svg"
                     alt=""
-                    className="invert h-5"
+                    className="h-5"
                   />{" "}
-                </a>
-              </Button>
+                </a>{" "}
+              </div>
             </article>
 
-            <article className="bg-foreground text-background p-6 m-2 flex flex-col items-end">
-              <p className="text-3xl font-bold flex gap-2 items-center">
-                Spanish{" "}
-                <img src="/icons/spain.svg" alt="" className="h-8 w-8" />
-              </p>
-              <span className="text-xl mb-4 font-light">Native</span>
+            <article className="border-r-1 px-4 mx-2">
+              <header className="mb-2">
+                <h1 className="bg-foreground text-background p-3 text-3xl font-bold flex justify-end gap-2 items-center mb-1">
+                  Español <img src="/icons/spain.svg" alt="" className="h-6" />
+                </h1>
 
-              <Button variant="outline" size="lg">
+                <div className="flex justify-end items-center gap-1 ">
+                  <h2 className="bg-foreground text-background p-2 text-md inline">
+                    Nivel
+                  </h2>
+                  <p className=" text-sm border p-2">Nativo</p>
+                </div>
+              </header>
+              <h3 className="mb-3 border-b-1 pb-2 flex items-center justify-end gap-2"></h3>
+
+              <div className="flex justify-end items-end">
                 <a
                   href="/utils/English CV - Alonso Nuñez.pdf"
-                  className="flex gap-2"
+                  className="flex gap-2 bg-black/20 py-2 px-4 border"
                 >
-                  CV Español
+                  Ver CV Español
                   <img
                     src="/icons/arrow-link.svg"
                     alt=""
-                    className="invert h-5"
+                    className="h-5"
                   />{" "}
-                </a>
-              </Button>
+                </a>{" "}
+              </div>
             </article>
           </section>
 
           {/* CERTIFICATIONS */}
           <section className="tracking-tighter mb-30 m-4 reveal-blur">
-            <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10">
+            <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10 flex gap-3 items-center justify-center">
+              <img src="/icons/certifications.svg" alt="" className="h-8" />{" "}
               Certifications
             </h1>
 
@@ -305,7 +336,7 @@ function Home() {
               <article className="border-l-1 px-4 pb-8">
                 <header className="mb-2">
                   <h1 className="bg-foreground text-background p-3 text-2xl font-bold flex gap-2 items-center mb-1">
-                    Web Development Applications{" "}
+                    Web Application Development{" "}
                     <img src="/icons/spain.svg" alt="" className="h-6" />
                   </h1>
 
@@ -330,18 +361,20 @@ function Home() {
             </section>
           </section>
 
-          {/* AI & DevOps */}
+          {/* DevOps */}
+
           <div className="mb-30 reveal-blur">
             <section className="flex flex-col gap-8 m-4 mb-20">
-              <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10">
-                AI & DevOps
+              <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10 flex gap-3 items-center justify-center">
+                <img src="/icons/cloud.svg" alt="" className="h-8" /> DevOps
               </h1>
 
+              {/* 
               <div className="">
                 <header className="flex items-center gap-4 mb-4">
                   <span className="border-t flex-1"></span>
                   <h1 className="text-md bg-foreground text-background p-2">
-                    Machine Learning
+                    AI Integration
                   </h1>
                 </header>
 
@@ -349,15 +382,16 @@ function Home() {
                   <Technology
                     img="python.webp"
                     text="Python"
-                    info="SQLAlchemy"
+                    info=""
                   ></Technology>
                   <Technology
                     img="fastapi.webp"
                     text="FastApi"
-                    info="Zod"
+                    info=""
                   ></Technology>
                 </div>
               </div>
+ */}
 
               <div className="">
                 <header className="flex items-center gap-4 mb-4">
@@ -371,7 +405,7 @@ function Home() {
                   <Technology
                     img="aws.webp"
                     text="AWS"
-                    info="EC2 - S3 - "
+                    info="EC2,S3,IAM."
                   ></Technology>
                   <Technology
                     img="docker.png"
@@ -384,44 +418,74 @@ function Home() {
           </div>
 
           {/* CONTACT */}
-          <section className="flex flex-col justify-center gap-2 tracking-tighter mb-30 m-4 reveal-blur">
-            <article className="bg-black w-fit p-1">
+          <section className="flex flex-col justify-center gap-2 tracking-tighter mb-30 mx-10 mr-25 reveal-blur">
+            <article className="border-l-1 px-2">
               <a
                 href="https://github.com/alonsojn13"
-                className="flex items-center gap-4 py-4 px-6 pr-40 w-fit bg-secondary text-background"
+                className="flex items-center justify-between py-4 px-6 border"
               >
-                <img src="/icons/github.svg" alt="" className="h-10 w-10" />
-                <span>Github</span>
+                <section className="flex items-center gap-4">
+                  <img src="/icons/github.svg" alt="" className="h-10 w-10" />
+                  <span>Github</span>
+                </section>
+                <span>
+                  <img
+                    src="/icons/arrow-link.svg"
+                    alt=""
+                    className="h-5"
+                  />{" "}
+                </span>
               </a>
             </article>
 
-            <article className="bg-black w-fit p-1">
+            <article className="border-l-1 px-2">
               <a
                 href="https://www.linkedin.com/in/alonso-nunez13/"
-                className="flex items-center gap-4 py-4 px-6 pr-40 w-fit bg-secondary text-background"
+                className="flex items-center justify-between py-4 px-6 border"
               >
-                <img src="/icons/linkedin.svg" alt="" className="h-10 w-10" />
-                <span>Linkedin</span>
+                <section className="flex items-center gap-4">
+                  <img src="/icons/linkedin.svg" alt="" className="h-10 w-10" />
+                  <span>LinkedIn</span>
+                </section>
+                <span>
+                  <img
+                    src="/icons/arrow-link.svg"
+                    alt=""
+                    className="h-5"
+                  />{" "}
+                </span>
               </a>
             </article>
 
-            <article className="bg-black w-fit p-1">
+            <article className="border-l-1 px-2">
               <a
                 href="https://mail.google.com/mail/?view=cm&fs=1&to=alonsojn@proton.me"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-4 py-4 px-6 pr-40 w-fit bg-secondary text-background"
+                className="flex items-center justify-between py-4 px-6 border"
               >
-                <img src="/icons/email.svg" alt="" className="h-10 w-10" />
-                <span>Email</span>
+                <section className="flex items-center gap-4">
+                  <img src="/icons/email.svg" alt="" className="h-10 w-10" />
+                  <section className="flex flex-col">
+                  <span className="text-black/60">Send Email</span>
+                  <span>alonsojn@proton.me</span>
+                  </section>
+                </section>
+                <span>
+                  <img
+                    src="/icons/arrow-link.svg"
+                    alt=""
+                    className="h-5"
+                  />{" "}
+                </span>
               </a>
             </article>
           </section>
 
           {/* EXPERIENCE */}
           <section className="tracking-tighter mb-30 m-4 reveal-blur">
-            <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10">
-              Experience
+            <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10 flex gap-3 items-center justify-center">
+              <img src="/icons/work.svg" alt="" className="h-8" /> Experience
             </h1>
 
             <section className="flex flex-col gap-15 text-end">
@@ -457,7 +521,6 @@ function Home() {
           <h1 className="gradient text-4xl font-semibold tracking-tighter mb-1">
             Let's build that idea.
           </h1>
-          <span className="gradient">alonsojn@proton.me</span>
         </footer>
       </section>
     </>
