@@ -170,8 +170,11 @@ function Home() {
               <div className="">
                 <header className="flex items-center gap-2 mb-4">
                   <h1 className="text-md bg-foreground text-background p-2">
-                    Client & UI
+                    Client
                   </h1>
+                  <p className=" text-sm border p-2 ">
+                    <b>UX/UI - Responsive</b>
+                  </p>
                   <span className="border-t flex-1"></span>
                 </header>
 
@@ -207,8 +210,11 @@ function Home() {
               <div className="">
                 <header className="flex items-center gap-2 mb-4">
                   <h1 className="text-md bg-foreground text-background p-2">
-                    Server & QA
+                    Server
                   </h1>
+                       <p className=" text-sm border p-2 ">
+                    <b>Testing - Validation - MVC - POO</b>
+                  </p>
                   <span className="border-t flex-1"></span>
                 </header>
 
@@ -235,8 +241,11 @@ function Home() {
               <div className="">
                 <header className="flex items-center gap-2 mb-4">
                   <h1 className="text-md bg-foreground text-background p-2">
-                    Collab & Tools
+                    Tools
                   </h1>
+                       <p className=" text-sm border p-2 ">
+                    <b>Collaboration</b>
+                  </p>
                   <span className="border-t flex-1"></span>
                 </header>
 
@@ -259,13 +268,13 @@ function Home() {
           </div>
 
           {/* LANGUAGES */}
-          <section className="tracking-tighter mb-30 reveal-blur flex flex-col gap-10">
-            <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10 flex gap-3 items-center justify-center">
+          <section className="tracking-tighter mb-30 reveal-blur flex flex-col">
+            <h1 className="text-center text-4xl font-semibold tracking-tighter mb-20 flex gap-3 items-center justify-center">
               <img src="/icons/languages.svg" alt="" className="h-8" />{" "}
               Languages
             </h1>
 
-            <article className="border-r-1 px-4 mx-2">
+            <article className="border-r-1 px-4 mx-2 mb-25">
               <header className="mb-2">
                 <h1 className="bg-foreground text-background p-3 text-3xl font-bold flex justify-end gap-2 items-center mb-1">
                   English{" "}
@@ -285,7 +294,7 @@ function Home() {
 
               <div className="flex justify-end items-end">
                 <a
-                  href="/utils/English CV - Alonso Nuñez.pdf"
+                  href="/utils/Alonso Nuñez, English CV.pdf"
                   className="flex gap-2 bg-black/20 py-2 px-4 border"
                 >
                   View English CV
@@ -315,7 +324,7 @@ function Home() {
 
               <div className="flex justify-end items-end">
                 <a
-                  href="/utils/English CV - Alonso Nuñez.pdf"
+                  href="/utils/Alonso Nuñez, Español CV.pdf"
                   className="flex gap-2 bg-black/20 py-2 px-4 border"
                 >
                   Ver CV Español
@@ -366,12 +375,12 @@ function Home() {
           </section>
 
           {/* DevOps */}
-
           <div className="mb-30 reveal-blur">
             <section className="flex flex-col gap-8 m-4 mb-20">
               <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10 flex gap-3 items-center justify-center">
                 <img src="/icons/cloud.svg" alt="" className="h-8" /> DevOps
               </h1>
+              
 
               {/* 
               <div className="">
@@ -400,6 +409,9 @@ function Home() {
               <div className="">
                 <header className="flex items-center gap-4 mb-4">
                   <span className="border-t flex-1"></span>
+                       <p className=" text-sm border p-2 ">
+                    <b>CI/CD</b>
+                  </p>
                   <h1 className="text-md bg-foreground text-background p-2">
                     DevOps
                   </h1>
