@@ -42,7 +42,7 @@ function Home() {
             turn visitors <br /> into customers
           </p>
           <span className="flex gap-2 items-center">
-            <img src="/icons/spain.svg" className="h-4" alt="" />
+            <img src="/icons/spain.svg" className="h-5" alt="" />
             Alonso Nuñez · Alicante, Spain{" "}
             <img src="/icons/location.svg" className="h-4" alt="" />
           </span>
@@ -170,10 +170,10 @@ function Home() {
               <div className="">
                 <header className="flex items-center gap-2 mb-4">
                   <h1 className="text-md bg-foreground text-background p-2">
-                    Client
+                    Frontend
                   </h1>
                   <p className=" text-sm border p-2 ">
-                    <b>UX/UI - Responsive</b>
+                    UX/UI
                   </p>
                   <span className="border-t flex-1"></span>
                 </header>
@@ -210,10 +210,10 @@ function Home() {
               <div className="">
                 <header className="flex items-center gap-2 mb-4">
                   <h1 className="text-md bg-foreground text-background p-2">
-                    Server
+                    Backend
                   </h1>
                        <p className=" text-sm border p-2 ">
-                    <b>Testing - Validation - MVC - POO</b>
+                    MVC
                   </p>
                   <span className="border-t flex-1"></span>
                 </header>
@@ -244,7 +244,7 @@ function Home() {
                     Tools
                   </h1>
                        <p className=" text-sm border p-2 ">
-                    <b>Collaboration</b>
+            Collaboration
                   </p>
                   <span className="border-t flex-1"></span>
                 </header>
@@ -255,7 +255,6 @@ function Home() {
                     text="Wordpress"
                     info="WooCommerce"
                   ></Technology>
-                  <Technology img="git.png" text="Git"></Technology>
                   <Technology img="slack.svg" text="Slack"></Technology>
                   <Technology
                     img="shadcn.png"
@@ -282,10 +281,10 @@ function Home() {
                 </h1>
 
                 <div className="flex justify-end items-center gap-1 ">
-                  <h2 className="bg-foreground text-background p-2 text-md inline">
+                  <h2 className="bg-foreground text-background p-3 text-md inline">
                     Level
                   </h2>
-                  <p className=" text-sm border p-2 ">
+                  <p className=" text-sm border p-2 text-xl ">
                     <b>B2</b>
                   </p>
                 </div>
@@ -314,10 +313,10 @@ function Home() {
                 </h1>
 
                 <div className="flex justify-end items-center gap-1 ">
-                  <h2 className="bg-foreground text-background p-2 text-md inline">
+                  <h2 className="bg-foreground text-background p-3 text-md inline">
                     Nivel
                   </h2>
-                  <p className=" text-sm border p-2">Nativo</p>
+                  <p className=" text-xl border p-2">Nativo</p>
                 </div>
               </header>
               <h3 className="mb-3 border-b-1 pb-2 flex items-center justify-end gap-2"></h3>
@@ -410,7 +409,7 @@ function Home() {
                 <header className="flex items-center gap-4 mb-4">
                   <span className="border-t flex-1"></span>
                        <p className=" text-sm border p-2 ">
-                    <b>CI/CD</b>
+                    <b></b>
                   </p>
                   <h1 className="text-md bg-foreground text-background p-2">
                     DevOps
@@ -421,13 +420,15 @@ function Home() {
                   <Technology
                     img="aws.webp"
                     text="AWS"
-                    info="EC2,S3,IAM."
+                    info="."
                   ></Technology>
                   <Technology
                     img="docker.png"
                     text="Docker"
-                    info="Compose"
+                    info="."
                   ></Technology>
+                                    <Technology img="git.png" text="Git"></Technology>
+
                 </div>
               </div>
             </section>
