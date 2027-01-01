@@ -46,7 +46,6 @@ function Home() {
             Alonso Nuñez · Alicante, Spain{" "}
             <img src="/icons/location.svg" className="h-4" alt="" />
           </span>
-          <p className="text-sm text-black/80 border-t border-black/40 pt-3 px-6">Backend, Frontend, DevOps</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
