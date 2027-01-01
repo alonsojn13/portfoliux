@@ -41,11 +41,12 @@ function Home() {
             the ordinary and <br />
             turn visitors <br /> into customers
           </p>
-          <span className="flex gap-2 items-center">
+          <span className="flex gap-2 items-center mb-3">
             <img src="/icons/spain.svg" className="h-5" alt="" />
             Alonso Nuñez · Alicante, Spain{" "}
             <img src="/icons/location.svg" className="h-4" alt="" />
           </span>
+          <p className="text-sm text-black/80 border-t border-black/40 pt-3 px-6">Backend, Frontend, DevOps</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
@@ -172,9 +173,7 @@ function Home() {
                   <h1 className="text-md bg-foreground text-background p-2">
                     Frontend
                   </h1>
-                  <p className=" text-sm border p-2 ">
-                    UX/UI
-                  </p>
+                  <p className=" text-sm border p-2 ">UX/UI</p>
                   <span className="border-t flex-1"></span>
                 </header>
 
@@ -212,9 +211,7 @@ function Home() {
                   <h1 className="text-md bg-foreground text-background p-2">
                     Backend
                   </h1>
-                       <p className=" text-sm border p-2 ">
-                    MVC
-                  </p>
+                  <p className=" text-sm border p-2 ">MVC</p>
                   <span className="border-t flex-1"></span>
                 </header>
 
@@ -243,9 +240,7 @@ function Home() {
                   <h1 className="text-md bg-foreground text-background p-2">
                     Tools
                   </h1>
-                       <p className=" text-sm border p-2 ">
-            Collaboration
-                  </p>
+                  <p className=" text-sm border p-2 ">Collaboration</p>
                   <span className="border-t flex-1"></span>
                 </header>
 
@@ -273,9 +268,14 @@ function Home() {
               Languages
             </h1>
 
-            <article className="border-r-1 px-4 mx-2 mb-25">
+            <article className="border-r-1 px-4 mx-2 mb-10">
               <header className="mb-2">
-                <h1 className="bg-foreground text-background p-3 text-3xl font-bold flex justify-end gap-2 items-center mb-1">
+                <h1 className="bg-foreground text-background p-3 py-4 text-3xl font-bold flex justify-end gap-2 items-center mb-1 relative isolate">
+                  <img
+                    src="/img/england.webp"
+                    alt=""
+                    className="absolute inset-0 w-full h-full object-cover object-top -z-10 opacity-50"
+                  />
                   English{" "}
                   <img src="/icons/usa_flag.svg" alt="" className="h-6" />
                 </h1>
@@ -308,7 +308,12 @@ function Home() {
 
             <article className="border-r-1 px-4 mx-2">
               <header className="mb-2">
-                <h1 className="bg-foreground text-background p-3 text-3xl font-bold flex justify-end gap-2 items-center mb-1">
+                <h1 className="bg-foreground text-background p-3 py-4 text-3xl font-bold flex justify-end gap-2 items-center mb-1 relative isolate">
+                  <img
+                    src="/img/barcelona.webp"
+                    alt=""
+                    className="absolute inset-0 w-full h-full object-cover object-center -z-10 opacity-40"
+                  />
                   Español <img src="/icons/spain.svg" alt="" className="h-6" />
                 </h1>
 
@@ -379,7 +384,6 @@ function Home() {
               <h1 className="text-center text-4xl font-semibold tracking-tighter mb-10 flex gap-3 items-center justify-center">
                 <img src="/icons/cloud.svg" alt="" className="h-8" /> DevOps
               </h1>
-              
 
               {/* 
               <div className="">
@@ -408,18 +412,22 @@ function Home() {
               <div className="">
                 <header className="flex items-center gap-4 mb-4">
                   <span className="border-t flex-1"></span>
-                       <p className=" text-sm border p-2 ">
-                    <b></b>
-                  </p>
+                  <p className=" text-sm border p-2 ">Observability</p>
                   <h1 className="text-md bg-foreground text-background p-2">
                     DevOps
                   </h1>
                 </header>
 
                 <div className="flex justify-end items-start gap-5">
+                  <Technology img="aws.webp" text="AWS" info="."></Technology>
                   <Technology
-                    img="aws.webp"
-                    text="AWS"
+                    img="prometheus.svg"
+                    text="Prometheus"
+                    info="."
+                  ></Technology>
+                  <Technology
+                    img="grafana.svg"
+                    text="Grafana"
                     info="."
                   ></Technology>
                   <Technology
@@ -427,8 +435,7 @@ function Home() {
                     text="Docker"
                     info="."
                   ></Technology>
-                                    <Technology img="git.png" text="Git"></Technology>
-
+                  <Technology img="git.png" text="Git"></Technology>
                 </div>
               </div>
             </section>
